@@ -1,0 +1,24 @@
+{
+    "name": "osynapsy/rest",
+    "version": "0.10",
+    "homepage": "http://www.osynapsy.net/rest",
+    "type": "library",
+    "description": "Osynapsy rest client",
+    "keywords": ["Osynapsy", "Rest client"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Pietro Celeste",
+            "email": "p.celeste@osynapsy.net",
+            "homepage": "https://github.com/osynapsy/osynapsy-rest/wiki"
+        }
+    ],
+    "require": {
+        "php" : ">=8.1.0"
+    },
+    "autoload" : {
+        "psr-4": {
+            "Osynapsy\\Rest\\": "src/"
+        }
+    }
+}
