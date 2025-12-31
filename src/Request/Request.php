@@ -26,14 +26,16 @@ class Request
     private $url;
     private $headers = [];
     private $method;
-    private $data = [];
+    private array|string|null $data = null;
 
-    public function __construct($method, $url, array $headers = [], array $data = [])
+    public function __construct($method, $url, array $headers = [], string|array|null $data = null)
     {
         $this->setMethod($method);
         $this->setUrl($url);
         $this->setHeaders($headers);
-        $this->setData($data);
+        if (!empty($data)) {
+            $this->setData($data);
+        }
     }
 
     public function setMethod($rawmethod)
@@ -60,7 +62,7 @@ class Request
         return !empty($this->data);
     }
 
-    public function setData(array $data)
+    public function setData(array|string $data)
     {
         $this->data = $data;
         return $this;
