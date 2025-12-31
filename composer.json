@@ -1,6 +1,6 @@
 {
     "name": "osynapsy/rest",
-    "version": "0.10",
+    "version": "1.0",
     "homepage": "http://www.osynapsy.net/rest",
     "type": "library",
     "description": "Osynapsy rest client",
@@ -10,7 +10,7 @@
         {
             "name": "Pietro Celeste",
             "email": "p.celeste@osynapsy.net",
-            "homepage": "https://github.com/osynapsy/osynapsy-rest/wiki"
+            "homepage": "https://github.com/osynapsy/rest/wiki"
         }
     ],
     "require": {
