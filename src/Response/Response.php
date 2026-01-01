@@ -20,7 +20,7 @@ class Response
         $this->code = curl_getinfo($channel, CURLINFO_HTTP_CODE);
         $this->type = curl_getinfo($channel, CURLINFO_CONTENT_TYPE);
         $this->headers = explode("\r\n", curl_getinfo($channel, CURLINFO_HEADER_OUT));
-        $this->error = curl_error($channel);
+        $this->error = curl_error($channel);       
         curl_close($channel);
     }
 
