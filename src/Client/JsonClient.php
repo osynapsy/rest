@@ -14,7 +14,7 @@ class JsonClient extends AbstractClient
     public function execute(Request $request)
     {
         $request->addHeader('Content-Type', 'application/json');
-        parent::execute($request);
+        return parent::execute($request);
     }
 
     public function formatData($data)
