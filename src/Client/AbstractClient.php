@@ -76,12 +76,13 @@ abstract class AbstractClient
             $this->addOption(\CURLOPT_POSTFIELDS, $this->formatData($request->getData()));
         }
         $this->setOptions($channel, $this->options);
-        return $this->responseFactory($channel);
+        $Response = $this->responseFactory($channel);        
+        return $Response;
     }
 
     private static function setHeaders($channel, array $rawheaders = [])
     {
-        $headers = [];
+        $headers = [];        
         foreach($rawheaders as $key => $value) {
             $headers[] = strtolower($key) . ': ' . $value;
         }
