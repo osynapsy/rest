@@ -28,14 +28,10 @@ class Request
     private $method;
     private array|string|null $data = null;
 
-    public function __construct($method, $url, array $headers = [], string|array|null $data = null)
+    public function __construct($method, $url)
     {
         $this->setMethod($method);
         $this->setUrl($url);
-        $this->setHeaders($headers);
-        if (!empty($data)) {
-            $this->setData($data);
-        }
     }
 
     public function setMethod($rawmethod)
@@ -107,5 +103,6 @@ class Request
     public function setAuthorizationToken($token)
     {
         $this->addHeader('Authorization', sprintf('Bearer %s', $token));
+        return $this;
     }
 }
