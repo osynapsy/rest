@@ -4,7 +4,7 @@ namespace Osynapsy\Rest\Response;
 /**
  * Description of Response
  *
- * @author Pietro Celeste <p.celeste@qanda.cc>
+ * @author Pietro Celeste <p.celeste@oynapsy.net>
  */
 class Response
 {
@@ -20,13 +20,14 @@ class Response
         $this->code = curl_getinfo($channel, CURLINFO_HTTP_CODE);
         $this->type = curl_getinfo($channel, CURLINFO_CONTENT_TYPE);
         $this->headers = explode("\r\n", curl_getinfo($channel, CURLINFO_HEADER_OUT));
-        $this->error = curl_error($channel);       
+        $this->error = curl_error($channel);  
+        $this->validate();
         curl_close($channel);
     }
 
     private function validate()
     {
-        if ($this->content === false) {
+        if ($this->body === false) {
             throw new \Exception(sprintf('Error false %s - %s', $this->code, $this->error), $this->code);
         }
         if ($this->code !== 200) {
