@@ -12,16 +12,16 @@
 namespace Osynapsy\Rest\Client;
 
 use Osynapsy\Rest\Request\Request;
-use Osynapsy\Rest\Response\Response;
 
 abstract class AbstractClient
 {
     private $options = [];
+    private $lineHandler;
 
     public function __construct(bool $sslVerify = true)
     {
-        $this->addOption(\CURLOPT_COOKIEFILE, true);
-        $this->addOption(\CURLOPT_COOKIEJAR, true);
+        $this->addOption(\CURLOPT_COOKIEFILE, '');
+        //$this->addOption(\CURLOPT_COOKIEJAR, true);
         $this->addOption(\CURLINFO_HEADER_OUT, true);
         $this->addOption(\CURLOPT_RETURNTRANSFER, true);
         $this->setSslVerify($sslVerify);
@@ -76,13 +76,12 @@ abstract class AbstractClient
             $this->addOption(\CURLOPT_POSTFIELDS, $this->formatData($request->getData()));
         }
         $this->setOptions($channel, $this->options);
-        $Response = $this->responseFactory($channel);        
-        return $Response;
+        return $this->responseFactory($channel, $this->lineHandler);
     }
 
     private static function setHeaders($channel, array $rawheaders = [])
     {
-        $headers = [];        
+        $headers = [];
         foreach($rawheaders as $key => $value) {
             $headers[] = strtolower($key) . ': ' . $value;
         }
@@ -96,6 +95,18 @@ abstract class AbstractClient
         foreach ($this->options as $option => $value) {
             curl_setopt($channel, $option, $value);
         }
+    }
+
+    public function enableStreaming(callable $lineHadler)
+    {
+        $this->lineHandler = $lineHadler;
+        return $this;
+    }
+
+    public function disableStreaming(): self
+    {
+        $this->lineHandler = null;
+        return $this;
     }
 
     abstract public function formatData($data);
