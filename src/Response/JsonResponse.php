@@ -8,7 +8,7 @@ namespace Osynapsy\Rest\Response;
  */
 class JsonResponse extends Response
 {
-    public function getBody()
+    public function getArray()
     {
         $content = parent::getBody();
         return json_decode($content, true) ?? $content;

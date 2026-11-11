@@ -2,6 +2,7 @@
 namespace Osynapsy\Rest\Client;
 
 use Osynapsy\Rest\Response\JsonResponse;
+use Osynapsy\Rest\Response\JsonNdResponse;
 use Osynapsy\Rest\Request\Request;
 
 /**
@@ -22,8 +23,9 @@ class JsonClient extends AbstractClient
         return json_encode($data);
     }
 
-    public function responseFactory($channel)
+    public function responseFactory($channel, ?callable $lineHandler = null)
     {
-        return new JsonResponse($channel);
+        $class = $lineHandler ? JsonNdResponse::class : JsonResponse::class;
+        return new $class($channel, $lineHandler);
     }
 }

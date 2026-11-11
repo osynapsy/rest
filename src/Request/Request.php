@@ -24,6 +24,7 @@ class Request
     ];
 
     private $url;
+    private $authorizationToken;
     private $headers = [];
     private $method;
     private array|string|null $data = null;
@@ -86,6 +87,11 @@ class Request
         return $this;
     }
 
+    public function getEndpoint()
+    {
+        return $this->getUrl();
+    }
+    
     public function getUrl()
     {
         $data = '';
@@ -95,6 +101,11 @@ class Request
         return $this->url . $data;
     }
 
+    public function setEndpoint($endpoint)
+    {
+        $this->url = $endpoint;
+    }
+    
     public function setUrl($url)
     {
         $this->url = $url;
@@ -102,7 +113,13 @@ class Request
 
     public function setAuthorizationToken($token)
     {
+        $this->authorizationToken = $token;
         $this->addHeader('Authorization', sprintf('Bearer %s', $token));
         return $this;
+    }
+    
+    public function getAuthorizationToken()
+    {
+        return $this->authorizationToken;
     }
 }
